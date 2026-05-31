@@ -312,9 +312,9 @@ LEGEND.forEach(c => {{
     nodesDS.update(updates);
     updateSelectAllState();
   }});
-  item.innerHTML = `<div class="legend-dot" style="background:${{c.color}}"></div>
-    <span class="legend-label">${{c.label}}</span>
-    <span class="legend-count">${{c.count}}</span>`;
+  item.innerHTML = `<div class="legend-dot" style="background:${{esc(c.color)}}"></div>
+    <span class="legend-label">${{esc(c.label)}}</span>
+    <span class="legend-count">${{esc(String(c.count))}}</span>`;
   item.prepend(cb);
   item.onclick = (e) => {{
     if (e.target === cb) return;
@@ -533,7 +533,7 @@ def to_html(
 <head>
 <meta charset="UTF-8">
 <title>graphify - {title}</title>
-<script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+<script src="https://unpkg.com/vis-network@10.1.0/standalone/umd/vis-network.min.js" integrity="sha384-Kp7cMaDnHOrgpE8FT6l7tUuGIo7kBcBVcttockpXN/whrsQBcy9ZcpKmr/1a/nMo" crossorigin="anonymous"></script>
 {_html_styles()}
 </head>
 <body>
